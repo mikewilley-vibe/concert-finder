@@ -16,6 +16,7 @@ import { useEffect } from "react";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import "react-native-reanimated";
 
+import { AppLockGate } from "@/components/AppLockGate";
 import { AuthProvider } from "@/components/AuthProvider";
 import { colors } from "@/constants/theme";
 import { FollowBridge } from "@/hooks/useFollows";
@@ -69,6 +70,7 @@ export default function RootLayout() {
     <ThemeProvider value={navigationTheme}>
       <AuthProvider>
         <FollowBridge />
+        <AppLockGate>
         <KeyboardProvider preload={false}>
           <PushNotificationBridge />
           <StatusBar style="light" />
@@ -96,6 +98,7 @@ export default function RootLayout() {
             />
           </Stack>
         </KeyboardProvider>
+        </AppLockGate>
       </AuthProvider>
     </ThemeProvider>
   );

@@ -10,6 +10,7 @@ import {
 } from "react-native";
 
 import { useAuth } from "@/components/AuthProvider";
+import { FaceUnlockSetting } from "@/components/FaceUnlockSetting";
 import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { Field, PasswordField } from "@/components/Field";
@@ -545,6 +546,8 @@ export default function ProfileScreen() {
           ) : null}
         </View>
       )}
+
+      {configured && ready && permanent ? <FaceUnlockSetting /> : null}
 
       {configured && ready && needsPassword && email ? (
         <View style={styles.card}>
