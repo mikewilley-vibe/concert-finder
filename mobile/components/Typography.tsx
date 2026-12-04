@@ -11,7 +11,8 @@ export function Eyebrow({ children, style, ...props }: TextProps) {
           color: colors.accent,
           fontFamily: fonts.medium,
           fontSize: 12,
-          letterSpacing: 1.6,
+          lineHeight: 18,
+          letterSpacing: 1.2,
           textTransform: "uppercase",
         },
         style,
@@ -31,7 +32,7 @@ export function Title({ children, style, ...props }: TextProps) {
           color: colors.foreground,
           fontFamily: fonts.display,
           fontSize: 28,
-          lineHeight: 34,
+          lineHeight: 36,
         },
         style,
       ]}
@@ -69,6 +70,7 @@ export function Strong({ children, style, ...props }: TextProps) {
           color: colors.foreground,
           fontFamily: fonts.semibold,
           fontSize: 16,
+          lineHeight: 22,
         },
         style,
       ]}

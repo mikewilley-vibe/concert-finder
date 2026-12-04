@@ -7,7 +7,7 @@ export function LoadingBlock({ label }: { label: string }) {
   return (
     <View style={styles.row} accessibilityLabel={label} accessibilityRole="progressbar">
       <ActivityIndicator color={colors.accent} />
-      <Body>{label}</Body>
+      <Body style={styles.label}>{label}</Body>
     </View>
   );
 }
@@ -15,8 +15,12 @@ export function LoadingBlock({ label }: { label: string }) {
 const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     gap: 12,
     minHeight: 44,
+  },
+  label: {
+    flexShrink: 1,
   },
 });

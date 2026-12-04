@@ -54,12 +54,7 @@ export function ShowListFilterBar({
                 pressed && styles.pressed,
               ]}
             >
-              <Text
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                minimumFontScale={0.8}
-                style={[styles.label, active && styles.activeLabel]}
-              >
+              <Text style={[styles.label, active && styles.activeLabel]}>
                 {item.label}
               </Text>
             </Pressable>
@@ -113,20 +108,26 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     backgroundColor: colors.panel,
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: 4,
   },
   segmentTab: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: "30%",
     minHeight: 40,
-    paddingHorizontal: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
   },
   nearChip: {
     alignSelf: "flex-start",
+    maxWidth: "100%",
     minHeight: 40,
     paddingHorizontal: 14,
+    paddingVertical: 8,
     borderRadius: 999,
     borderWidth: 1,
     borderColor: colors.line,
@@ -148,6 +149,8 @@ const styles = StyleSheet.create({
     color: colors.mute,
     fontFamily: fonts.semibold,
     fontSize: 13,
+    lineHeight: 18,
+    textAlign: "center",
   },
   activeLabel: {
     color: colors.onAccent,

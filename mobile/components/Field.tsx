@@ -121,7 +121,9 @@ const styles = StyleSheet.create({
     color: colors.foreground,
     fontFamily: fonts.body,
     fontSize: 16,
+    lineHeight: 22,
     paddingHorizontal: 16,
+    paddingVertical: 12,
   },
   inputWithToggle: {
     flex: 1,

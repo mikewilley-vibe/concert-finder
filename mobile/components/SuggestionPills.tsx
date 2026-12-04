@@ -100,12 +100,8 @@ export function SuggestionPills({
               }}
               style={({ pressed }) => [styles.main, pressed && styles.pressed]}
             >
-              <Text style={styles.name} numberOfLines={2}>
-                {pill.name}
-              </Text>
-              <Text style={styles.reason} numberOfLines={2}>
-                {pill.reason}
-              </Text>
+              <Text style={styles.name}>{pill.name}</Text>
+              <Text style={styles.reason}>{pill.reason}</Text>
             </Pressable>
             <Pressable
               accessibilityRole="button"
@@ -164,8 +160,10 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   pill: {
-    width: "48%",
+    flexBasis: "48%",
     flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 140,
     flexDirection: "row",
     alignItems: "stretch",
     borderRadius: 18,
@@ -188,13 +186,13 @@ const styles = StyleSheet.create({
     color: colors.foreground,
     fontFamily: fonts.semibold,
     fontSize: 14,
-    lineHeight: 18,
+    lineHeight: 20,
   },
   reason: {
     color: colors.accent,
     fontFamily: fonts.medium,
     fontSize: 12,
-    lineHeight: 16,
+    lineHeight: 18,
   },
   dismiss: {
     width: 36,

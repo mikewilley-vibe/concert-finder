@@ -686,11 +686,15 @@ function VenueSearch({
 const styles = StyleSheet.create({
   modes: {
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: 8,
   },
   mode: {
     minHeight: 40,
+    maxWidth: "100%",
+    flexShrink: 1,
     paddingHorizontal: 12,
+    paddingVertical: 8,
     borderRadius: 999,
     borderWidth: 1,
     borderColor: colors.line,
@@ -706,6 +710,8 @@ const styles = StyleSheet.create({
     color: colors.foreground,
     fontFamily: fonts.semibold,
     fontSize: 14,
+    lineHeight: 18,
+    textAlign: "center",
   },
   modeLabelSelected: {
     color: colors.onAccent,
@@ -722,7 +728,9 @@ const styles = StyleSheet.create({
     color: "#ffffff",
     fontFamily: fonts.body,
     fontSize: 16,
+    lineHeight: 22,
     paddingHorizontal: 16,
+    paddingVertical: 12,
   },
   button: {
     minHeight: 48,
