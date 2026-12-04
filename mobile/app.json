@@ -19,7 +19,8 @@
         "ITSAppUsesNonExemptEncryption": false,
         "NSCalendarsWriteOnlyAccessUsageDescription": "ShowSignal adds concerts you choose to your calendar.",
         "NSCalendarsFullAccessUsageDescription": "ShowSignal adds concerts you choose to your calendar.",
-        "NSCalendarsUsageDescription": "ShowSignal adds concerts you choose to your calendar."
+        "NSCalendarsUsageDescription": "ShowSignal adds concerts you choose to your calendar.",
+        "NSFaceIDUsageDescription": "ShowSignal uses Face ID to unlock the app after you sign in, so your shows stay on this device without typing your password every time."
       },
       "buildNumber": "42"
     },
@@ -91,6 +92,12 @@
         "expo-notifications",
         {
           "defaultChannel": "default"
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "ShowSignal uses Face ID to unlock the app after you sign in, so your shows stay on this device without typing your password every time."
         }
       ]
     ],
