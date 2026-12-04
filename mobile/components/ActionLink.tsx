@@ -30,7 +30,9 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     minHeight: 44,
     justifyContent: "center",
+    maxWidth: "100%",
     paddingHorizontal: 16,
+    paddingVertical: 10,
     borderRadius: 999,
     backgroundColor: colors.panelHover,
     borderWidth: 1,
@@ -43,5 +45,7 @@ const styles = StyleSheet.create({
     color: colors.foreground,
     fontFamily: fonts.semibold,
     fontSize: 16,
+    lineHeight: 22,
+    textAlign: "center",
   },
 });

@@ -976,7 +976,9 @@ const styles = StyleSheet.create({
   },
   radiusChip: {
     minHeight: 44,
+    maxWidth: "100%",
     paddingHorizontal: 14,
+    paddingVertical: 8,
     borderRadius: 999,
     borderWidth: 1,
     borderColor: colors.line,
@@ -991,6 +993,8 @@ const styles = StyleSheet.create({
     color: colors.foreground,
     fontFamily: fonts.semibold,
     fontSize: 14,
+    lineHeight: 18,
+    textAlign: "center",
   },
   radiusChipLabelSelected: {
     color: colors.onAccent,

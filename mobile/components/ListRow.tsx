@@ -48,7 +48,7 @@ export function ListRow({
       ) : (
         <View style={styles.main}>{copy}</View>
       )}
-      {trailing}
+      {trailing ? <View style={styles.trailing}>{trailing}</View> : null}
     </View>
   );
 }
@@ -63,13 +63,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     flexDirection: "row",
-    alignItems: "center",
+    flexWrap: "wrap",
+    alignItems: "flex-start",
     gap: 12,
   },
   main: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: "60%",
     justifyContent: "center",
     minHeight: 44,
+    minWidth: 0,
+  },
+  trailing: {
+    flexShrink: 1,
+    maxWidth: "100%",
   },
   pressed: {
     backgroundColor: colors.panelHover,

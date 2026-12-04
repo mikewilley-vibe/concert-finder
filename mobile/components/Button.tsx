@@ -58,9 +58,11 @@ const styles = StyleSheet.create({
     minHeight: 48,
     justifyContent: "center",
     alignItems: "center",
+    maxWidth: "100%",
     paddingHorizontal: 18,
+    paddingVertical: 12,
     borderRadius: 999,
-    flexShrink: 0,
+    flexShrink: 1,
   },
   fullWidth: {
     alignSelf: "stretch",
@@ -104,6 +106,8 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: fonts.semibold,
     fontSize: 15,
+    lineHeight: 20,
+    textAlign: "center",
   },
   primaryLabel: {
     color: colors.onAccent,

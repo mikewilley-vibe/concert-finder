@@ -96,9 +96,7 @@ function FollowedAccordionRow({
           onPress={onOpen}
           style={({ pressed }) => [styles.nameButton, pressed && styles.headerPressed]}
         >
-          <Text numberOfLines={1} style={styles.name}>
-            {item.item_label}
-          </Text>
+          <Text style={styles.name}>{item.item_label}</Text>
         </Pressable>
         {confirming ? null : (
           <Pressable
@@ -193,18 +191,23 @@ const styles = StyleSheet.create({
   itemRow: {
     minHeight: 40,
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     gap: 4,
   },
   nameButton: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
     minHeight: 40,
     justifyContent: "center",
+    paddingVertical: 6,
   },
   name: {
     color: colors.foreground,
     fontFamily: fonts.medium,
     fontSize: 15,
+    lineHeight: 20,
   },
   removeButton: {
     minHeight: 36,

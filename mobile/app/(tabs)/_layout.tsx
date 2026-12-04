@@ -4,11 +4,15 @@ import {
   Keyboard,
   Pressable,
   StyleSheet,
+  Text,
+  useWindowDimensions,
   type ColorValue,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { SFSymbol } from "sf-symbols-typescript";
 
 import { colors, fonts } from "@/constants/theme";
+import { fontScaleCap, tabBarContentHeight } from "@/lib/text-scale";
 
 function TabIcon({
   ios,
@@ -28,7 +32,59 @@ function TabIcon({
   );
 }
 
+function TabLabel({
+  color,
+  children,
+}: {
+  color: ColorValue;
+  children: string;
+}) {
+  return (
+    <Text
+      maxFontSizeMultiplier={fontScaleCap("tab")}
+      numberOfLines={2}
+      style={{
+        color,
+        fontFamily: fonts.medium,
+        fontSize: 11,
+        lineHeight: 14,
+        textAlign: "center",
+      }}
+    >
+      {children}
+    </Text>
+  );
+}
+
+function HeaderTitle({
+  children,
+  tintColor,
+}: {
+  children: string;
+  tintColor?: ColorValue;
+}) {
+  return (
+    <Text
+      maxFontSizeMultiplier={fontScaleCap("nav")}
+      numberOfLines={2}
+      style={{
+        color: tintColor,
+        fontFamily: fonts.display,
+        fontSize: 17,
+        lineHeight: 22,
+        textAlign: "center",
+      }}
+    >
+      {children}
+    </Text>
+  );
+}
+
 export default function TabLayout() {
+  const { fontScale } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const tabBarHeight = tabBarContentHeight(fontScale) + insets.bottom;
+
   return (
     <Tabs
       screenListeners={{
@@ -39,18 +95,20 @@ export default function TabLayout() {
       screenOptions={{
         headerStyle: { backgroundColor: colors.background },
         headerTintColor: colors.foreground,
-        headerTitleStyle: { fontFamily: fonts.display },
+        headerTitle: ({ children, tintColor }) => (
+          <HeaderTitle tintColor={tintColor}>{String(children)}</HeaderTitle>
+        ),
         headerShadowVisible: false,
         tabBarHideOnKeyboard: true,
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.mute,
-        tabBarLabelStyle: {
-          fontFamily: fonts.medium,
-          fontSize: 11,
-        },
+        tabBarLabel: ({ color, children }) => (
+          <TabLabel color={color}>{String(children)}</TabLabel>
+        ),
         tabBarStyle: {
           backgroundColor: colors.panel,
           borderTopColor: colors.line,
+          height: tabBarHeight,
         },
         sceneStyle: { backgroundColor: colors.background },
         headerRight: () => (

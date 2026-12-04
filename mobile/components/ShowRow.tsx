@@ -128,9 +128,13 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   actions: {
-    alignItems: "flex-end",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "flex-end",
+    alignItems: "flex-start",
     gap: 8,
-    flexShrink: 0,
+    flexShrink: 1,
+    maxWidth: "100%",
   },
   error: {
     fontSize: 13,

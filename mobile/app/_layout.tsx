@@ -13,11 +13,13 @@ import { DarkTheme, Stack, ThemeProvider, router } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { Text, type ColorValue } from "react-native";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import "react-native-reanimated";
 
 import { AuthProvider } from "@/components/AuthProvider";
-import { colors } from "@/constants/theme";
+import { colors, fonts } from "@/constants/theme";
+import { fontScaleCap } from "@/lib/text-scale";
 import { FollowBridge } from "@/hooks/useFollows";
 
 export { ErrorBoundary } from "expo-router";
@@ -76,6 +78,11 @@ export default function RootLayout() {
             screenOptions={{
               headerStyle: { backgroundColor: colors.background },
               headerTintColor: colors.foreground,
+              headerTitle: ({ children, tintColor }) => (
+                <StackHeaderTitle tintColor={tintColor}>
+                  {String(children)}
+                </StackHeaderTitle>
+              ),
               headerShadowVisible: false,
               headerBackTitle: "Back",
               contentStyle: { backgroundColor: colors.background },
@@ -98,6 +105,30 @@ export default function RootLayout() {
         </KeyboardProvider>
       </AuthProvider>
     </ThemeProvider>
+  );
+}
+
+function StackHeaderTitle({
+  children,
+  tintColor,
+}: {
+  children: string;
+  tintColor?: ColorValue;
+}) {
+  return (
+    <Text
+      maxFontSizeMultiplier={fontScaleCap("nav")}
+      numberOfLines={2}
+      style={{
+        color: tintColor,
+        fontFamily: fonts.display,
+        fontSize: 17,
+        lineHeight: 22,
+        textAlign: "center",
+      }}
+    >
+      {children}
+    </Text>
   );
 }
 
