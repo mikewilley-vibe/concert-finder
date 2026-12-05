@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text } from "react-native";
 
 import { colors, fonts } from "@/constants/theme";
+import { useFontScale } from "@/lib/use-font-scale";
 
 type Variant = "primary" | "secondary" | "action" | "danger";
 
@@ -22,6 +23,7 @@ export function Button({
   accessibilityLabel?: string;
 }) {
   const blocked = disabled;
+  const { isLargeText } = useFontScale();
   return (
     <Pressable
       accessibilityRole="button"
@@ -33,7 +35,7 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         styles[variant],
-        fullWidth && styles.fullWidth,
+        (fullWidth || isLargeText) && styles.fullWidth,
         pressed && !blocked ? pressedStyle[variant] : null,
         (blocked || busy) && styles.disabled,
       ]}

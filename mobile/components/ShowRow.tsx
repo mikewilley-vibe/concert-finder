@@ -15,6 +15,7 @@ import { FollowToggleButton } from "./FollowToggleButton";
 import { ListRow } from "./ListRow";
 import { Body } from "./Typography";
 import { colors } from "@/constants/theme";
+import { useFontScale } from "@/lib/use-font-scale";
 
 function withDistance(subtitle: string, label: string | null) {
   if (!label) {
@@ -66,6 +67,7 @@ export function ShowRow({
   const artistError = artist
     ? follows.itemError(FOLLOWED_ATTRACTION_TYPE, artist.id)
     : null;
+  const { isLargeText } = useFontScale();
 
   return (
     <View style={styles.block}>
@@ -99,7 +101,7 @@ export function ShowRow({
           });
         }}
         trailing={
-          <View style={styles.actions}>
+          <View style={[styles.actions, isLargeText && styles.actionsStacked]}>
             {artist ? (
               <FollowToggleButton
                 name={artist.name}
@@ -135,6 +137,11 @@ const styles = StyleSheet.create({
     gap: 8,
     flexShrink: 1,
     maxWidth: "100%",
+  },
+  actionsStacked: {
+    flexDirection: "column",
+    alignItems: "stretch",
+    justifyContent: "flex-start",
   },
   error: {
     fontSize: 13,

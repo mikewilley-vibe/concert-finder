@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { StyleSheet, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useAuth } from "@/components/AuthProvider";
 import { Button } from "@/components/Button";
+import { DialogSheet } from "@/components/DialogSheet";
 import { Field, PasswordField } from "@/components/Field";
-import { Body, Eyebrow, Title } from "@/components/Typography";
-import { colors } from "@/constants/theme";
+import { Body } from "@/components/Typography";
 import { signInMessage, verifiedEmail } from "@/lib/account";
 import { signInWithEmailPassword } from "@/lib/auth";
 import { promptBiometricUnlock, type BiometricSupport } from "@/lib/biometrics";
+import { fontScaleCap } from "@/lib/text-scale";
 import { getSupabaseClient } from "@/lib/supabase";
 
 export function AppLockScreen({
@@ -31,6 +30,7 @@ export function AppLockScreen({
   const onUnlockedRef = useRef(onUnlocked);
   const unlockLabel =
     methodLabel === "biometrics" ? "Unlock" : `Unlock with ${methodLabel}`;
+  const cap = fontScaleCap("dialog");
 
   useEffect(() => {
     onUnlockedRef.current = onUnlocked;
@@ -82,19 +82,78 @@ export function AppLockScreen({
     }
   }
 
+  const body = biometricsAvailable
+    ? `Use ${methodLabel} to continue. If that fails, you can use your device passcode, or sign in with your password.`
+    : "Biometrics are not available on this device right now. Sign in with your password to continue.";
+
   return (
-    <SafeAreaView style={styles.screen}>
-      <View style={styles.copy}>
-        <Eyebrow>ShowSignal</Eyebrow>
-        <Title>Locked</Title>
-        <Body>
-          {biometricsAvailable
-            ? `Use ${methodLabel} to continue. If that fails, you can use your device passcode, or sign in with your password.`
-            : "Biometrics are not available on this device right now. Sign in with your password to continue."}
-        </Body>
-      </View>
+    <DialogSheet
+      fill
+      eyebrow="ShowSignal"
+      title="Locked"
+      body={body}
+      footer={
+        passwordMode ? (
+          <>
+            {error ? <Body maxFontSizeMultiplier={cap}>{error}</Body> : null}
+            <Button
+              label={pending ? "Signing in…" : "Sign in with password"}
+              disabled={pending}
+              fullWidth
+              onPress={() => {
+                void onPassword();
+              }}
+            />
+            {biometricsAvailable ? (
+              <Button
+                label={unlockLabel}
+                variant="secondary"
+                disabled={pending}
+                fullWidth
+                onPress={() => {
+                  setPasswordMode(false);
+                  setError(null);
+                }}
+              />
+            ) : null}
+          </>
+        ) : (
+          <>
+            <Button
+              label={unlockLabel}
+              fullWidth
+              onPress={() => {
+                void (async () => {
+                  const result = await promptBiometricUnlock(methodLabel);
+                  if (result.success) {
+                    onUnlocked();
+                    return;
+                  }
+                  if (
+                    result.error === "not_available" ||
+                    result.error === "not_enrolled" ||
+                    result.error === "passcode_not_set"
+                  ) {
+                    setPasswordMode(true);
+                  }
+                })();
+              }}
+            />
+            <Button
+              label="Sign in with password instead"
+              variant="secondary"
+              fullWidth
+              onPress={() => {
+                setPasswordMode(true);
+                setError(null);
+              }}
+            />
+          </>
+        )
+      }
+    >
       {passwordMode ? (
-        <View style={styles.form}>
+        <>
           <Field
             label="Email"
             value={email}
@@ -116,75 +175,8 @@ export function AppLockScreen({
               if (!pending) void onPassword();
             }}
           />
-          {error ? <Body>{error}</Body> : null}
-          <Button
-            label={pending ? "Signing in…" : "Sign in with password"}
-            disabled={pending}
-            onPress={() => {
-              void onPassword();
-            }}
-          />
-          {biometricsAvailable ? (
-            <Button
-              label={unlockLabel}
-              variant="secondary"
-              disabled={pending}
-              onPress={() => {
-                setPasswordMode(false);
-                setError(null);
-              }}
-            />
-          ) : null}
-        </View>
-      ) : (
-        <View style={styles.form}>
-          {error ? <Body>{error}</Body> : null}
-          <Button
-            label={unlockLabel}
-            onPress={() => {
-              void (async () => {
-                const result = await promptBiometricUnlock(methodLabel);
-                if (result.success) {
-                  onUnlocked();
-                  return;
-                }
-                if (
-                  result.error === "not_available" ||
-                  result.error === "not_enrolled" ||
-                  result.error === "passcode_not_set"
-                ) {
-                  setPasswordMode(true);
-                }
-              })();
-            }}
-          />
-          <Button
-            label="Sign in with password instead"
-            variant="secondary"
-            onPress={() => {
-              setPasswordMode(true);
-              setError(null);
-            }}
-          />
-        </View>
-      )}
-    </SafeAreaView>
+        </>
+      ) : null}
+    </DialogSheet>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: colors.background,
-    paddingHorizontal: 24,
-    paddingBottom: 24,
-    justifyContent: "center",
-    gap: 28,
-  },
-  copy: {
-    gap: 10,
-  },
-  form: {
-    gap: 12,
-  },
-});

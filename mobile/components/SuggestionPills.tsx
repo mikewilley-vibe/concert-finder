@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { colors, fonts } from "@/constants/theme";
+import { useFontScale } from "@/lib/use-font-scale";
 import type { SuggestionPill } from "@/lib/suggestions";
 
 const UNDO_MS = 5000;
@@ -26,6 +27,7 @@ export function SuggestionPills({
   const [hidden, setHidden] = useState<Record<string, true>>({});
   const [undo, setUndo] = useState<SuggestionPill | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const { isLargeText } = useFontScale();
 
   useEffect(() => {
     if (!undo) {
@@ -91,7 +93,7 @@ export function SuggestionPills({
       <Text style={styles.heading}>{label}</Text>
       <View style={styles.pills}>
         {shown.map((pill) => (
-          <View key={pill.id} style={styles.pill}>
+          <View key={pill.id} style={[styles.pill, isLargeText && styles.pillStacked]}>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`Follow ${pill.name}. ${pill.reason}`}
@@ -110,7 +112,7 @@ export function SuggestionPills({
               onPress={() => {
                 void dismiss(pill);
               }}
-              style={styles.dismiss}
+              style={[styles.dismiss, isLargeText && styles.dismissStacked]}
             >
               <Text style={styles.dismissLabel}>×</Text>
             </Pressable>
@@ -128,7 +130,7 @@ export function SuggestionPills({
         </Pressable>
       ) : null}
       {undo ? (
-        <View style={styles.undoRow}>
+        <View style={[styles.undoRow, isLargeText && styles.undoRowStacked]}>
           <Text style={styles.undoText}>Following {undo.name}</Text>
           <Pressable
             accessibilityRole="button"
@@ -172,6 +174,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.panel,
     overflow: "hidden",
   },
+  pillStacked: {
+    flexBasis: "auto",
+    width: "100%",
+    minWidth: 0,
+    flexDirection: "column",
+  },
   main: {
     flex: 1,
     paddingVertical: 10,
@@ -199,6 +207,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  dismissStacked: {
+    width: undefined,
+    alignSelf: "flex-end",
+    minHeight: 44,
+    paddingHorizontal: 12,
+  },
   dismissLabel: {
     color: colors.mute,
     fontSize: 20,
@@ -218,6 +232,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     gap: 12,
+  },
+  undoRowStacked: {
+    flexDirection: "column",
+    alignItems: "flex-start",
   },
   undoText: {
     flex: 1,

@@ -11,7 +11,8 @@ import { AppState, StyleSheet, View } from "react-native";
 import { useAuth } from "@/components/AuthProvider";
 import { AppLockScreen } from "@/components/AppLockScreen";
 import { Button } from "@/components/Button";
-import { Body, Title } from "@/components/Typography";
+import { DialogSheet } from "@/components/DialogSheet";
+import { Body } from "@/components/Typography";
 import { colors } from "@/constants/theme";
 import {
   disableAppLock,
@@ -25,6 +26,7 @@ import {
   type AppLockRecord,
 } from "@/lib/app-lock";
 import { loadAppLockRecord, saveAppLockRecord } from "@/lib/app-lock-store";
+import { fontScaleCap } from "@/lib/text-scale";
 import { isPermanentUser } from "@/lib/auth";
 import {
   promptBiometricUnlock,
@@ -191,32 +193,35 @@ export function AppLockGate({ children }: { children: ReactNode }) {
           />
         ) : null}
         {offer && !locked ? (
-          <View style={styles.offer}>
-            <View style={styles.offerCard}>
-              <Title>Unlock with {support.label}?</Title>
-              <Body>
-                ShowSignal can ask for {support.label} when you open the app,
-                and fall back to your device passcode. Your account stays
-                signed in on this device.
-              </Body>
-              {offerError ? <Body>{offerError}</Body> : null}
-              <Button
-                label={busy ? "Waiting…" : `Turn on ${support.label}`}
-                disabled={busy}
-                onPress={() => {
-                  void acceptOffer();
-                }}
-              />
-              <Button
-                label="Not now"
-                variant="secondary"
-                disabled={busy}
-                onPress={() => {
-                  void dismissOffer();
-                }}
-              />
-            </View>
-          </View>
+          <DialogSheet
+            fill
+            title={`Unlock with ${support.label}?`}
+            body={`ShowSignal can ask for ${support.label} when you open the app, and fall back to your device passcode. Your account stays signed in on this device.`}
+            footer={
+              <>
+                {offerError ? (
+                  <Body maxFontSizeMultiplier={fontScaleCap("dialog")}>{offerError}</Body>
+                ) : null}
+                <Button
+                  label={busy ? "Waiting…" : `Turn on ${support.label}`}
+                  disabled={busy}
+                  fullWidth
+                  onPress={() => {
+                    void acceptOffer();
+                  }}
+                />
+                <Button
+                  label="Not now"
+                  variant="secondary"
+                  disabled={busy}
+                  fullWidth
+                  onPress={() => {
+                    void dismissOffer();
+                  }}
+                />
+              </>
+            }
+          />
         ) : null}
       </View>
     </AppLockContext.Provider>
@@ -230,19 +235,5 @@ const styles = StyleSheet.create({
   cover: {
     ...StyleSheet.absoluteFill,
     backgroundColor: colors.background,
-  },
-  offer: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(0, 0, 0, 0.72)",
-    justifyContent: "center",
-    padding: 24,
-  },
-  offerCard: {
-    gap: 12,
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.panel,
-    padding: 20,
   },
 });
