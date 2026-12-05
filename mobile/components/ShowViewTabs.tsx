@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { colors, fonts } from "@/constants/theme";
+import { useFontScale } from "@/lib/use-font-scale";
 import {
   FAVORITE_SHOW_VIEWS,
   type FavoriteShowView,
@@ -13,11 +14,12 @@ export function ShowViewTabs({
   selected: FavoriteShowView;
   onSelect: (view: FavoriteShowView) => void;
 }) {
+  const { isLargeText } = useFontScale();
   return (
     <View
       accessibilityRole="tablist"
       accessibilityLabel="Show time range"
-      style={styles.frame}
+      style={[styles.frame, isLargeText && styles.frameStacked]}
     >
       {FAVORITE_SHOW_VIEWS.map((item) => {
         const active = selected === item.id;
@@ -30,6 +32,7 @@ export function ShowViewTabs({
             onPress={() => onSelect(item.id)}
             style={({ pressed }) => [
               styles.tab,
+              isLargeText && styles.tabStacked,
               active && styles.activeTab,
               pressed && styles.pressedTab,
             ]}
@@ -56,6 +59,9 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 4,
   },
+  frameStacked: {
+    flexDirection: "column",
+  },
   tab: {
     flexGrow: 1,
     flexShrink: 1,
@@ -66,6 +72,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
+  },
+  tabStacked: {
+    flexBasis: "auto",
+    width: "100%",
   },
   activeTab: {
     backgroundColor: colors.accent,

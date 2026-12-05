@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Button } from "@/components/Button";
 import { Body } from "@/components/Typography";
 import { colors, fonts } from "@/constants/theme";
+import { useFontScale } from "@/lib/use-font-scale";
 import type { FavoriteShowKind } from "@/lib/favorite-show-views";
 import type { FollowedItem, FollowedItemType } from "@/lib/follows";
 
@@ -27,6 +28,7 @@ export function FollowedListAccordion({
   empty?: string;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const { isLargeText } = useFontScale();
   const plural = kind === "artist" ? "artists" : "venues";
   const title = `Your ${plural} (${items.length})`;
 
@@ -62,6 +64,7 @@ export function FollowedListAccordion({
               item={item}
               busy={isPending(itemType, item.item_key)}
               error={itemError(itemType, item.item_key)}
+              stacked={isLargeText}
               onOpen={() => onOpen(item)}
               onRemove={() => onRemove(item)}
             />
@@ -78,23 +81,29 @@ function FollowedAccordionRow({
   error,
   onOpen,
   onRemove,
+  stacked,
 }: {
   item: FollowedItem;
   busy: boolean;
   error: string | null;
   onOpen: () => void;
   onRemove: () => void;
+  stacked: boolean;
 }) {
   const [confirming, setConfirming] = useState(false);
 
   return (
     <View style={styles.item}>
-      <View style={styles.itemRow}>
+      <View style={[styles.itemRow, stacked && styles.itemRowStacked]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Upcoming shows for ${item.item_label}`}
           onPress={onOpen}
-          style={({ pressed }) => [styles.nameButton, pressed && styles.headerPressed]}
+          style={({ pressed }) => [
+            styles.nameButton,
+            stacked && styles.nameButtonStacked,
+            pressed && styles.headerPressed,
+          ]}
         >
           <Text style={styles.name}>{item.item_label}</Text>
         </Pressable>
@@ -106,7 +115,7 @@ function FollowedAccordionRow({
             disabled={busy}
             hitSlop={8}
             onPress={() => setConfirming(true)}
-            style={[styles.removeButton, busy && styles.busy]}
+            style={[styles.removeButton, stacked && styles.removeButtonStacked, busy && styles.busy]}
           >
             <Text style={styles.removeLabel}>Remove</Text>
           </Pressable>
@@ -115,7 +124,7 @@ function FollowedAccordionRow({
       {confirming ? (
         <View style={styles.confirmBlock}>
           <Body style={styles.confirmPrompt}>Remove this follow?</Body>
-          <View style={styles.confirm}>
+          <View style={[styles.confirm, stacked && styles.confirmStacked]}>
             <Button
               label="Remove"
               variant="danger"
@@ -172,14 +181,15 @@ const styles = StyleSheet.create({
     color: colors.foreground,
     fontFamily: fonts.semibold,
     fontSize: 16,
+    lineHeight: 22,
   },
   chevron: {
-    width: 28,
+    minWidth: 28,
     textAlign: "center",
     color: colors.accent,
     fontFamily: fonts.display,
     fontSize: 22,
-    lineHeight: 24,
+    lineHeight: 28,
   },
   item: {
     borderTopWidth: 1,
@@ -195,6 +205,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 4,
   },
+  itemRowStacked: {
+    flexDirection: "column",
+    alignItems: "stretch",
+  },
   nameButton: {
     flexGrow: 1,
     flexShrink: 1,
@@ -202,6 +216,9 @@ const styles = StyleSheet.create({
     minHeight: 40,
     justifyContent: "center",
     paddingVertical: 6,
+  },
+  nameButtonStacked: {
+    width: "100%",
   },
   name: {
     color: colors.foreground,
@@ -213,6 +230,10 @@ const styles = StyleSheet.create({
     minHeight: 36,
     justifyContent: "center",
     paddingHorizontal: 6,
+  },
+  removeButtonStacked: {
+    alignSelf: "flex-start",
+    minHeight: 44,
   },
   removeLabel: {
     color: colors.danger,
@@ -234,6 +255,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 8,
+  },
+  confirmStacked: {
+    flexDirection: "column",
   },
   error: {
     fontSize: 13,

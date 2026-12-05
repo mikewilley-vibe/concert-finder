@@ -10,6 +10,7 @@ import { LoadingBlock } from "@/components/LoadingBlock";
 import { Screen, ScreenBlock } from "@/components/Screen";
 import { Body, Eyebrow, Strong, Title } from "@/components/Typography";
 import { colors } from "@/constants/theme";
+import { useFontScale } from "@/lib/use-font-scale";
 import { useFollows } from "@/hooks/useFollows";
 import { useHomeLocation } from "@/hooks/useHomeLocation";
 import { useInteractionSignals } from "@/hooks/useInteractionSignals";
@@ -102,6 +103,7 @@ export default function ConcertScreen() {
     url?: string;
     image?: string;
   }>();
+  const { isLargeText } = useFontScale();
   const eventId = firstString(params.id);
   const snapshot = useMemo(
     () =>
@@ -283,7 +285,7 @@ export default function ConcertScreen() {
       {show ? (
         <View style={styles.card}>
           <Strong>Your plan</Strong>
-          <View style={styles.attendanceRow}>
+          <View style={[styles.attendanceRow, isLargeText && styles.attendanceRowStacked]}>
             <Button
               label={isInterested ? "♡ Interested" : "♡ Interested"}
               variant={isInterested ? "secondary" : "action"}
@@ -429,5 +431,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 8,
+  },
+  attendanceRowStacked: {
+    flexDirection: "column",
   },
 });

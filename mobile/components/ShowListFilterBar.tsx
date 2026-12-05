@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Button } from "@/components/Button";
 import { Body } from "@/components/Typography";
 import { colors, fonts } from "@/constants/theme";
+import { useFontScale } from "@/lib/use-font-scale";
 import { openLocationSettings } from "@/lib/current-location";
 import {
   SHOW_DATE_FILTERS,
@@ -32,12 +33,13 @@ export function ShowListFilterBar({
   nearLabel: string;
   distanceNote?: string | null;
 }) {
+  const { isLargeText } = useFontScale();
   return (
     <View style={styles.wrap}>
       <View
         accessibilityRole="tablist"
         accessibilityLabel="Date filter"
-        style={styles.segment}
+        style={[styles.segment, isLargeText && styles.segmentStacked]}
       >
         {SHOW_DATE_FILTERS.map((item) => {
           const active = dateFilter === item.id;
@@ -50,6 +52,7 @@ export function ShowListFilterBar({
               onPress={() => onDateFilter(item.id)}
               style={({ pressed }) => [
                 styles.segmentTab,
+                isLargeText && styles.segmentTabStacked,
                 active && styles.active,
                 pressed && styles.pressed,
               ]}
@@ -71,6 +74,7 @@ export function ShowListFilterBar({
         onPress={onToggleNearMe}
         style={({ pressed }) => [
           styles.nearChip,
+          isLargeText && styles.nearChipStacked,
           nearMe && styles.active,
           pressed && !locating && styles.pressed,
           locating && styles.disabled,
@@ -111,6 +115,9 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 4,
   },
+  segmentStacked: {
+    flexDirection: "column",
+  },
   segmentTab: {
     flexGrow: 1,
     flexShrink: 1,
@@ -121,6 +128,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
+  },
+  segmentTabStacked: {
+    flexBasis: "auto",
+    width: "100%",
   },
   nearChip: {
     alignSelf: "flex-start",
@@ -134,6 +145,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.panel,
     alignItems: "center",
     justifyContent: "center",
+  },
+  nearChipStacked: {
+    alignSelf: "stretch",
   },
   active: {
     backgroundColor: colors.accent,

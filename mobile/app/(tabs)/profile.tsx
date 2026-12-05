@@ -18,6 +18,7 @@ import { LoadingBlock } from "@/components/LoadingBlock";
 import { Screen, ScreenBlock } from "@/components/Screen";
 import { Body, Eyebrow, Strong, Title } from "@/components/Typography";
 import { colors, fonts } from "@/constants/theme";
+import { useFontScale } from "@/lib/use-font-scale";
 import {
   MIN_PASSWORD_LENGTH,
   emailLooksValid,
@@ -88,6 +89,7 @@ export default function ProfileScreen() {
     email && (!hasPasswordSet(user) || recoveryPending),
   );
 
+  const { isLargeText } = useFontScale();
   const [notice, setNotice] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [signInEmail, setSignInEmail] = useState("");
@@ -611,7 +613,7 @@ export default function ProfileScreen() {
             }}
           />
           {showEmailDomains ? (
-            <View style={styles.emailDomains}>
+            <View style={[styles.emailDomains, isLargeText && styles.radiusRowStacked]}>
               {EMAIL_DOMAINS.map((domain) => (
                 <Button
                   key={domain}
@@ -719,7 +721,7 @@ export default function ProfileScreen() {
           </>
         ) : null}
         <Body>Search near</Body>
-        <View style={styles.radiusRow}>
+        <View style={[styles.radiusRow, isLargeText && styles.radiusRowStacked]}>
           {[
             {
               source: "current" as const,
@@ -750,6 +752,7 @@ export default function ProfileScreen() {
                 }}
                 style={[
                   styles.radiusChip,
+                  isLargeText && styles.radiusChipStacked,
                   selected && styles.radiusChipSelected,
                 ]}
               >
@@ -783,7 +786,7 @@ export default function ProfileScreen() {
           }}
         />
         <Body>Search radius</Body>
-        <View style={styles.radiusRow}>
+        <View style={[styles.radiusRow, isLargeText && styles.radiusRowStacked]}>
           {RADIUS_OPTIONS.map((miles) => {
             const selected = radiusDraft === miles;
             return (
@@ -796,7 +799,11 @@ export default function ProfileScreen() {
                   setRadiusDraft(miles);
                   setHomeNotice(null);
                 }}
-                style={[styles.radiusChip, selected && styles.radiusChipSelected]}
+                style={[
+                  styles.radiusChip,
+                  isLargeText && styles.radiusChipStacked,
+                  selected && styles.radiusChipSelected,
+                ]}
               >
                 <Text
                   style={[
@@ -977,6 +984,9 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 8,
   },
+  radiusRowStacked: {
+    flexDirection: "column",
+  },
   radiusChip: {
     minHeight: 44,
     maxWidth: "100%",
@@ -987,6 +997,9 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     justifyContent: "center",
     alignItems: "center",
+  },
+  radiusChipStacked: {
+    alignSelf: "stretch",
   },
   radiusChipSelected: {
     backgroundColor: colors.accent,

@@ -21,6 +21,7 @@ import { Screen, ScreenBlock } from "@/components/Screen";
 import { SuggestionPills } from "@/components/SuggestionPills";
 import { Body, Eyebrow, Strong, Title } from "@/components/Typography";
 import { colors, fonts } from "@/constants/theme";
+import { useFontScale } from "@/lib/use-font-scale";
 import { useFollows } from "@/hooks/useFollows";
 import { useHomeLocation } from "@/hooks/useHomeLocation";
 import { useInteractionSignals } from "@/hooks/useInteractionSignals";
@@ -100,6 +101,7 @@ export default function DiscoverScreen() {
     location: home.location,
     signals: interactions.signals,
   });
+  const { isLargeText } = useFontScale();
   const artistInputRef = useRef<TextInput>(null);
   const venueInputRef = useRef<TextInput>(null);
   const [artistKeyword, setArtistKeyword] = useState("");
@@ -274,7 +276,7 @@ export default function DiscoverScreen() {
           is a great start. Tracking supports {MAX_MONITORED_FOLLOWS} follows
           combined.
         </Body>
-        <View style={styles.modes}>
+        <View style={[styles.modes, isLargeText && styles.modesStacked]}>
           <ModeButton
             label="Artists"
             selected={mode === "artists"}
@@ -429,13 +431,14 @@ function ModeButton({
   selected: boolean;
   onPress: () => void;
 }) {
+  const { isLargeText } = useFontScale();
   return (
     <Pressable
       accessibilityRole="tab"
       accessibilityState={{ selected }}
       accessibilityLabel={label}
       onPress={onPress}
-      style={[styles.mode, selected && styles.modeSelected]}
+      style={[styles.mode, isLargeText && styles.modeStacked, selected && styles.modeSelected]}
     >
       <Text style={[styles.modeLabel, selected && styles.modeLabelSelected]}>
         {label}
@@ -689,6 +692,9 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 8,
   },
+  modesStacked: {
+    flexDirection: "column",
+  },
   mode: {
     minHeight: 40,
     maxWidth: "100%",
@@ -701,6 +707,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: colors.panel,
+  },
+  modeStacked: {
+    alignSelf: "stretch",
   },
   modeSelected: {
     backgroundColor: colors.accent,

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { colors } from "@/constants/theme";
+import { fontScaleCap } from "@/lib/text-scale";
 import { Body, Strong } from "./Typography";
 
 export function EmptyState({
@@ -13,10 +14,11 @@ export function EmptyState({
   body: string;
   action?: ReactNode;
 }) {
+  const cap = fontScaleCap("dialog");
   return (
     <View style={styles.card}>
-      <Strong>{title}</Strong>
-      <Body>{body}</Body>
+      <Strong maxFontSizeMultiplier={cap}>{title}</Strong>
+      <Body maxFontSizeMultiplier={cap}>{body}</Body>
       {action}
     </View>
   );

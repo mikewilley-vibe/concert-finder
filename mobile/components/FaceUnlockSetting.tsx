@@ -5,6 +5,7 @@ import { useAppLock } from "@/components/AppLockGate";
 import { Button } from "@/components/Button";
 import { Body, Strong } from "@/components/Typography";
 import { colors } from "@/constants/theme";
+import { fontScaleCap } from "@/lib/text-scale";
 
 export function FaceUnlockSetting() {
   const lock = useAppLock();
@@ -15,11 +16,12 @@ export function FaceUnlockSetting() {
   }
 
   const name = lock.methodLabel;
+  const cap = fontScaleCap("dialog");
 
   return (
     <View style={styles.card}>
-      <Strong>{name} unlock</Strong>
-      <Body>
+      <Strong maxFontSizeMultiplier={cap}>{name} unlock</Strong>
+      <Body maxFontSizeMultiplier={cap}>
         {lock.enabled
           ? `ShowSignal asks for ${name} when you open it, and after it has been in the background for a few minutes. Your device passcode still works as a backup.`
           : `Turn on ${name} to keep this account signed in and unlock ShowSignal without typing your password.`}
@@ -46,7 +48,7 @@ export function FaceUnlockSetting() {
           })();
         }}
       />
-      {notice ? <Body>{notice}</Body> : null}
+      {notice ? <Body maxFontSizeMultiplier={cap}>{notice}</Body> : null}
     </View>
   );
 }

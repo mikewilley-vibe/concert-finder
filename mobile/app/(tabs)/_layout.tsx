@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { SFSymbol } from "sf-symbols-typescript";
 
 import { colors, fonts } from "@/constants/theme";
-import { fontScaleCap, tabBarContentHeight } from "@/lib/text-scale";
+import { fontScaleCap, iconSizeForFontScale, tabBarContentHeight } from "@/lib/text-scale";
 
 function TabIcon({
   ios,
@@ -23,11 +23,12 @@ function TabIcon({
   android: AndroidSymbol;
   color: ColorValue;
 }) {
+  const { fontScale } = useWindowDimensions();
   return (
     <SymbolView
       name={{ ios, android, web: android }}
       tintColor={color}
-      size={26}
+      size={iconSizeForFontScale(fontScale)}
     />
   );
 }
@@ -84,6 +85,8 @@ export default function TabLayout() {
   const { fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const tabBarHeight = tabBarContentHeight(fontScale) + insets.bottom;
+  const gear = iconSizeForFontScale(fontScale);
+  const settingsSize = Math.max(44, gear + 16);
 
   return (
     <Tabs
@@ -119,6 +122,7 @@ export default function TabLayout() {
             onPress={() => router.push("/profile")}
             style={({ pressed }) => [
               styles.settings,
+              { width: settingsSize, height: settingsSize, borderRadius: settingsSize / 2 },
               pressed && styles.settingsPressed,
             ]}
           >

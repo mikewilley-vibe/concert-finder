@@ -9,6 +9,7 @@ import {
 } from "react-native";
 
 import { colors, fonts } from "@/constants/theme";
+import { useFontScale } from "@/lib/use-font-scale";
 import { Body } from "./Typography";
 
 type FieldProps = {
@@ -39,6 +40,8 @@ export function Field({
   ...rest
 }: FieldProps) {
   const id = label.replace(/\s+/g, "-").toLowerCase();
+  const { fontScale } = useFontScale();
+  const fieldHeight = Math.round(48 * Math.max(fontScale, 1));
   const input = (
     <TextInput
       ref={inputRef}
@@ -48,7 +51,11 @@ export function Field({
       accessibilityLabel={label}
       nativeID={id}
       autoCorrect={false}
-      style={[styles.input, accessory ? styles.inputWithToggle : null]}
+      style={[
+        styles.input,
+        { minHeight: fieldHeight },
+        accessory ? styles.inputWithToggle : null,
+      ]}
       {...rest}
     />
   );

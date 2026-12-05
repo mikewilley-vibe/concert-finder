@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { colors, fonts } from "@/constants/theme";
+import { useFontScale } from "@/lib/use-font-scale";
 import { Body, Eyebrow, Strong } from "./Typography";
 
 export function ListRow({
@@ -21,6 +22,7 @@ export function ListRow({
   accessibilityLabel?: string;
   trailing?: ReactNode;
 }) {
+  const { isLargeText } = useFontScale();
   const copy = (
     <View style={styles.copy}>
       {badge ? (
@@ -35,20 +37,28 @@ export function ListRow({
   );
 
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, isLargeText && styles.rowStacked]}>
       {onPress ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={accessibilityLabel ?? title}
           onPress={onPress}
-          style={({ pressed }) => [styles.main, pressed && styles.pressed]}
+          style={({ pressed }) => [
+            styles.main,
+            isLargeText && styles.mainStacked,
+            pressed && styles.pressed,
+          ]}
         >
           {copy}
         </Pressable>
       ) : (
-        <View style={styles.main}>{copy}</View>
+        <View style={[styles.main, isLargeText && styles.mainStacked]}>{copy}</View>
       )}
-      {trailing ? <View style={styles.trailing}>{trailing}</View> : null}
+      {trailing ? (
+        <View style={[styles.trailing, isLargeText && styles.trailingStacked]}>
+          {trailing}
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -75,9 +85,20 @@ const styles = StyleSheet.create({
     minHeight: 44,
     minWidth: 0,
   },
+  rowStacked: {
+    flexDirection: "column",
+  },
+  mainStacked: {
+    flexBasis: "auto",
+    width: "100%",
+  },
   trailing: {
     flexShrink: 1,
     maxWidth: "100%",
+  },
+  trailingStacked: {
+    alignSelf: "stretch",
+    width: "100%",
   },
   pressed: {
     backgroundColor: colors.panelHover,
