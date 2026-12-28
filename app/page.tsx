@@ -104,7 +104,7 @@ export default function Home() {
       <footer className="relative z-10 border-t border-line pb-[max(1.5rem,env(safe-area-inset-bottom))]">
         <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-mute sm:px-8">
           ShowSignal · Community submissions remain drafts until they are
-          published. This app does not sell tickets.
+          published. This app does not sell tickets. <a href="/privacy" className="underline">Privacy Policy</a>
         </p>
       </footer>
     </div>
